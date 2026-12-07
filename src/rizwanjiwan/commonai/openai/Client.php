@@ -86,13 +86,13 @@ class Client
      * Create a text decision request using the same authenticated SDK client.
      * Select the Decisions model explicitly because it may differ from the Responses model.
      *
-     * @param string $model The model supported by the Decisions API.
+     * @param ?string $model The model supported by the Decisions API or null to use whatever client was set with.
      * @return DecisionRequest A new builder that can be sent once.
      * @throws ApiException If the model is blank.
      */
-    public function createDecision(string $model): DecisionRequest
+    public function createDecision(?string $model=null): DecisionRequest
     {
-        return new DecisionRequest($this->client, $model);
+        return new DecisionRequest($this->client, $model??$this->model);
     }
 
 }
