@@ -82,4 +82,17 @@ class Client
         return new UserMessage($this->client,$this->model,$previousResponseId);
     }
 
+    /**
+     * Create a text decision request using the same authenticated SDK client.
+     * Select the Decisions model explicitly because it may differ from the Responses model.
+     *
+     * @param string $model The model supported by the Decisions API.
+     * @return DecisionRequest A new builder that can be sent once.
+     * @throws ApiException If the model is blank.
+     */
+    public function createDecision(string $model): DecisionRequest
+    {
+        return new DecisionRequest($this->client, $model);
+    }
+
 }
